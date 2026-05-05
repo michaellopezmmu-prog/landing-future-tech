@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Tech | Alquiler de Tecnología Bajo Demanda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* CSS INTEGRADO ORIGINAL + MEJORAS */
+        :root {
+            --primary-blue: #3b82f6;
+            --primary-accent: #10b981; /* Verde para el incentivo */
+            --dark-bg: #0b1120;
+            --card-bg: #1e293b;
+            --text-light: #f8fafc;
+            --text-gray: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+        }
+
+        .hero-content { flex: 1; }
+
+        .hero-label {
+            color: var(--primary-accent); /* Cambiado a verde para resaltar oferta */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .hero h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .btn-main {
+            display: inline-block;
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .hero-image { flex: 1; display: flex; justify-content: flex-end; }
+        .hero-image img { width: 100%; max-width: 500px; border-radius: 20px; }
+
+        /* --- BENEFICIOS --- */
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            margin-top: 60px;
+            border-left: 4px solid var(--primary-blue);
+            padding-left: 15px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .benefit-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .benefit-card:hover { background-color: #2d3748; }
+        .benefit-card i { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 20px; }
+        .benefit-card h3 { margin-bottom: 10px; }
+        .benefit-card p { color: var(--text-gray); font-size: 0.95rem; }
+
+        /* --- PRUEBA SOCIAL (NUEVA SECCIÓN) --- */
+        .testimonials {
+            background: rgba(30, 41, 59, 0.4);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 80px;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .test-item {
+            background: var(--dark-bg);
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        /* --- CATEGORÍAS --- */
+        .category-row { display: flex; align-items: center; gap: 50px; margin-bottom: 100px; }
+        .category-row.reverse { flex-direction: row-reverse; }
+        .cat-img { flex: 1; }
+        .cat-img img { width: 100%; border-radius: 20px; filter: brightness(0.8); }
+        .cat-text { flex: 1; }
+        .cat-text h2 { font-size: 2.2rem; margin-bottom: 15px; }
+        .cat-text ul { list-style: none; margin: 20px 0; }
+        .cat-text ul li { margin-bottom: 10px; color: var(--text-gray); }
+        .cat-text ul li i { color: var(--primary-blue); margin-right: 10px; }
+
+        /* --- PASOS --- */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 100px;
+        }
+
+        .step-box {
+            border: 1px solid #334155;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .step-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; padding: 50px 0; border-top: 1px solid #1e293b; }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 50px; }
+            .hero h1 { font-size: 2.5rem; }
+            .category-row, .category-row.reverse { flex-direction: column; gap: 20px; }
+            .steps-container { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="container hero">
+        <div class="hero-content">
+            <span class="hero-label">¡Bono de Bienvenida Disponible!</span>
+            <h1>Potencia tu idea con la mejor tecnología.</h1>
+            <p>Alquila laptops, consolas y equipo Pro en segundos. <strong>¡Regístrate hoy y obtén un 20% de descuento en tu primer alquiler!</strong></p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfbZ7ZIrWvEP2K2VRjF3NMtdPE8AUO8hbIMB1Z9eph9PNWQOg/viewform?usp=header" class="btn-main" target="_blank">Reclamar mi Descuento Pro</a>
+            <p style="font-size: 0.8rem; margin-top: 10px; color: var(--primary-accent);"><i class="fa-solid fa-clock"></i> Oferta válida por tiempo limitado</p>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=600" alt="Tecnología Future Tech">
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="testimonials">
+            <h2 style="margin-bottom: 20px; font-size: 1.5rem;">Lo que dicen nuestros clientes:</h2>
+            <div class="test-grid">
+                <div class="test-item">
+                    <p>"El alquiler de la MacBook Pro fue clave para mi proyecto final. Súper rápido todo."</p>
+                    <strong style="display:block; margin-top:10px;">— Juan P.</strong>
+                </div>
+                <div class="test-item">
+                    <p>"Excelente para eventos. Alquilamos 3 consolas y llegaron configuradas y listas."</p>
+                    <strong style="display:block; margin-top:10px;">— Maria L.</strong>
+                </div>
+                <div class="test-item">
+                    <p>"La mejor opción para probar equipos antes de comprarlos. El dron DJI estaba impecable."</p>
+                    <strong style="display:block; margin-top:10px;">— Ricardo G.</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">¿Por qué elegir Future Tech?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <i class="fa-regular fa-clock"></i>
+                <h3>Entrega Express</h3>
+                <p>Recibe tu equipo en menos de 24 horas listo para trabajar o jugar.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fa-solid fa-wallet"></i>
+                <h3>Ahorro Real</h3>
+                <p>Evita compras costosas. Paga solo por el tiempo que necesites con precios de descuento.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fa-solid fa-microchip"></i>
+                <h3>Última Generación</h3>
+                <p>Siempre tendrás acceso a los modelos más recientes y potentes del mercado.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container category-row">
+        <div class="cat-img">
+            <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&q=80&w=600" alt="Oficina">
+        </div>
+        <div class="cat-text">
+            <h2>Equipos para Oficina y Negocios</h2>
+            <p>Productividad sin límites ideal para startups o nómadas digitales.</p>
+            <ul>
+                <li><i class="fas fa-check"></i> MacBooks Pro & Dell XPS</li>
+                <li><i class="fas fa-check"></i> iPads Pro con Magic Keyboard</li>
+                <li><i class="fas fa-check"></i> Monitores Ultrawide 4K</li>
+            </ul>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfbZ7ZIrWvEP2K2VRjF3NMtdPE8AUO8hbIMB1Z9eph9PNWQOg/viewform?usp=header" class="btn-main">Cotizar Oficina</a>
+        </div>
+    </section>
+
+    <section class="container category-row reverse">
+        <div class="cat-img">
+            <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&q=80&w=600" alt="Gaming">
+        </div>
+        <div class="cat-text">
+            <h2>Entretenimiento e Inmersión</h2>
+            <p>Lleva la diversión al siguiente nivel para tus eventos o fines de semana.</p>
+            <ul>
+                <li><i class="fas fa-check"></i> PlayStation 5 & Xbox Series X</li>
+                <li><i class="fas fa-check"></i> Meta Quest 3 & Apple Vision Pro</li>
+                <li><i class="fas fa-check"></i> Nintendo Switch OLED</li>
+            </ul>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfbZ7ZIrWvEP2K2VRjF3NMtdPE8AUO8hbIMB1Z9eph9PNWQOg/viewform?usp=header" class="btn-main">Reservar Consola</a>
+        </div>
+    </section>
+
+    <section class="container category-row">
+        <div class="cat-img">
+            <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&q=80&w=600" alt="Producción">
+        </div>
+        <div class="cat-text">
+            <h2>Producción de Contenido Pro</h2>
+            <p>Crea como un profesional con equipos de gama alta sin inversión inicial.</p>
+            <ul>
+                <li><i class="fas fa-check"></i> Drones DJI Mavic 3 Pro</li>
+                <li><i class="fas fa-check"></i> Cámaras Sony Alpha & Blackmagic</li>
+                <li><i class="fas fa-check"></i> Proyectores de Alta Luminosidad</li>
+            </ul>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfbZ7ZIrWvEP2K2VRjF3NMtdPE8AUO8hbIMB1Z9eph9PNWQOg/viewform?usp=header" class="btn-main">Alquilar Equipo Pro</a>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">¿Cómo funciona? (Solo 4 pasos)</h2>
+        <div class="steps-container">
+            <div class="step-box">
+                <span class="step-number">1</span>
+                <p>Elige tu equipo ideal en el catálogo.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">2</span>
+                <p>Completa el formulario y activa tu bono.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">3</span>
+                <p>Recibe tu equipo en casa u oficina.</p>
+            </div>
+            <div class="step-box">
+                <span class="step-number">4</span>
+                <p>Devuélvelo cuando termines el uso.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 FUTURE TECH. Todos los derechos reservados.</p>
+            <p style="color: var(--text-gray); font-size: 0.8rem; margin-top: 10px;">Validación de MVP - Herramienta de prueba educativa</p>
+        </div>
+    </footer>
+
+</body>
+</html>
